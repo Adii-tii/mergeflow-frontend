@@ -1,0 +1,147 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+/* ===== THEME TOKENS (Vercel Dark) ===== */
+:root {
+  /* ===== SURFACES (neutral charcoal scale) ===== */
+  --bg: #0f0f10;
+  /* app background */
+  --surface: #151517;
+  /* panels */
+  --surface-elev: #1c1c1f;
+  /* hover / cards */
+
+  /* ===== TEXT (warm-neutral grays) ===== */
+  --text: #f1f1f1;
+  --text-secondary: #b4b4b8;
+  --text-disabled: #7a7a80;
+
+  /* ===== ACCENT (clean but not neon) ===== */
+  --accent: #d4d4d8;
+  /* light silver */
+  /* you can swap later */
+  --accent-soft: rgba(59, 130, 246, 0.14);
+
+  /* ===== INTERACTION ===== */
+  --hover: #2a2a2a65;
+  --selected: rgba(255, 255, 255, 0.08);
+
+  /* ===== DIVIDER ===== */
+  --divider: rgba(61, 61, 61, 0.749);
+}
+
+/* ===== BASE ===== */
+@layer base {
+  body {
+    font-family: "Poppins";
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ===== UTILITIES ===== */
+@layer utilities {
+
+  /* surfaces */
+  .bg-bg {
+    background: var(--bg);
+  }
+
+  .border-border {
+    border-color: #323232
+  }
+
+  .bg-surface {
+    background: var(--surface);
+  }
+
+  .bg-surface-elev {
+    background: var(--surface-elev);
+  }
+
+  /* text */
+  .text-primary {
+    color: var(--text);
+  }
+
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .text-disabled {
+    color: var(--text-disabled);
+  }
+
+  /* divider */
+  .border-divider {
+    border-color: var(--divider);
+  }
+
+  /* accent */
+  .bg-accent {
+    background: var(--accent);
+  }
+
+  .text-accent {
+    color: var(--accent);
+  }
+
+  /* interaction (neutral like Vercel) */
+  .hover:bg-hover {
+    background: var(--hover);
+  }
+
+  .hover\:bg-hover:hover {
+    background: var(--hover);
+  }
+
+  .bg-selected {
+    background: var(--selected);
+  }
+
+  /* cards (Vercel panels) */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .glass:hover {
+    background: var(--surface-elev);
+    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+  }
+}
+
+/* ===== Global Scrollbar ===== */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider) transparent;
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--divider);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  /* creates padding effect */
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
