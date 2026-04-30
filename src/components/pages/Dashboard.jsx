@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { StatsGrid } from "../features/dashboard/components/StatsGrid";
 import PROverview from "../features/dashboard/components/PROverview";
 import RecentPRs from "../features/dashboard/components/RecentPRs";
 import ImportReposPage from "./ImportRepos";
 import { useRepo } from "../../context/RepoContext";
+import { api } from "../../utils/axios"
 
-const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 function deriveStatus(pr) {
   if (pr.merged_at) return "Merged";
@@ -30,9 +29,9 @@ export function Dashboard({ user, needsImport, loading: appLoading }) {
   useEffect(() => {
     if (!activeRepository?.owner || !activeRepository?.name) return;
     setFetching(true);
-    axios
+    api
       .get(
-        `${serverEndpoint}/api/repos/${activeRepository.owner}/${activeRepository.name}/pulls?state=all&per_page=100`,
+        `/api/repos/${activeRepository.owner}/${activeRepository.name}/pulls?state=all&per_page=100`,
         { withCredentials: true }
       )
       .then((res) => {

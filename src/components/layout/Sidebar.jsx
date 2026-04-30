@@ -14,9 +14,7 @@ import {
 } from "lucide-react";
 
 import { useRepo } from "../../context/RepoContext";
-import axios from "axios";
-
-const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
+import { api } from "../../utils/axios"
 
 export function Sidebar({ user }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -33,7 +31,7 @@ export function Sidebar({ user }) {
 
   const handleLogout = async () => {
     try {
-      await axios.post(`${serverEndpoint}/api/auth/logout`, {}, { withCredentials: true });
+      await api.post(`/api/auth/logout`, {}, { withCredentials: true });
     } catch (err) {
       console.error("Logout failed", err);
     }

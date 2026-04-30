@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { useRepo } from "../../context/RepoContext";
 import { RefreshCw, ChartPie } from "lucide-react";
-
+import {api } from "../../utils/axios"
 const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 export function InsightsPage() {
@@ -19,9 +18,9 @@ export function InsightsPage() {
 
     setLoading(true);
     setError(null);
-    axios
+    api
       .get(
-        `${serverEndpoint}/api/repos/${activeRepository.owner}/${activeRepository.name}/pulls?state=all&per_page=100`,
+        `/api/repos/${activeRepository.owner}/${activeRepository.name}/pulls?state=all&per_page=100`,
         { withCredentials: true }
       )
       .then((res) => {

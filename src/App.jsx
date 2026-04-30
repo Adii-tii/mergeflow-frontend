@@ -9,12 +9,10 @@ import LoginPage from "./components/pages/Login";
 import ImportReposPage from "./components/pages/ImportRepos";
 import { InsightsPage } from "./components/pages/Insights";
 import AuthCallback from "./components/pages/AuthCallback";
-import axios from "axios";
+import { api } from "./utils/axios";
 import { useState, useEffect, useCallback } from "react";
 import { timeAgo } from "./utils/timeAgo";
 import { RepoProvider, useRepo } from "./context/RepoContext";
-
-const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 /* =========================
    Inner App (inside provider)
@@ -37,13 +35,14 @@ function AppContent() {
   const loadData = useCallback(async () => {
     try {
       // 1. Current user
-      const userRes = await axios.get(
-        `${serverEndpoint}/api/db/users/me`,
+      const userRes = await api.get(
+        `/api/db/users/me`,
         { withCredentials: true }
       );
 
       const userData = userRes.data?.data;
       setUser(userData);
+      api.defaults.headers.common["x-user-id"] = userData.id;
 
       const importedIds = userData?.repositories || [];
       const noRepos = importedIds.length === 0;
@@ -56,8 +55,8 @@ function AppContent() {
       }
 
       // 2. GitHub repos
-      const repoRes = await axios.get(
-        `${serverEndpoint}/api/repos`,
+      const repoRes = await api.get(
+        `/api/repos`,
         { withCredentials: true }
       );
 

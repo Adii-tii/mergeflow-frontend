@@ -1,10 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
-import axios from "axios";
 import { RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
 import PRControls from "../features/PRs/components/PRControls";
 import PRList from "../features/PRs/components/PRList";
 import { useRepo } from "../../context/RepoContext";
-
+import {api} from "../../utils/axios"
 const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 const PER_PAGE_OPTIONS = [10, 20, 50];
@@ -35,8 +34,8 @@ export function PullRequestsPage() {
 
     try {
       const { owner, name } = activeRepository;
-      const res = await axios.get(
-        `${serverEndpoint}/api/repos/${owner}/${name}/pulls?state=all&page=${targetPage}&per_page=${perPage}`,
+      const res = await api.get(
+        `/api/repos/${owner}/${name}/pulls?state=all&page=${targetPage}&per_page=${perPage}`,
         { withCredentials: true }
       );
       const payload = res.data;

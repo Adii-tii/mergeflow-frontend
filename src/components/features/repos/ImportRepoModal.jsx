@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
-import axios from "axios";
+import { api } from "../../../utils/axios";
+
 import { Github, X, CheckCircle2, Loader2 } from "lucide-react";
 import { useRepo } from "../../../context/RepoContext";
 
@@ -35,7 +36,7 @@ export function ImportRepoModal({ open, onClose }) {
 
         (async () => {
             try {
-                const res = await axios.get(`${serverEndpoint}/api/repos`, {
+                const res = await api.get(`/api/repos`, {
                     withCredentials: true,
                 });
 
@@ -88,8 +89,8 @@ export function ImportRepoModal({ open, onClose }) {
 
             const results = await Promise.allSettled(
                 reposToTrack.map((r) =>
-                    axios.post(
-                        `${serverEndpoint}/api/repos/track`,
+                    api.post(
+                        `/api/repos/track`,
                         { owner: r.owner, name: r.name },
                         { withCredentials: true }
                     )
