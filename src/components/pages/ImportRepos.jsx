@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { Github } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
+import { api } from "../../utils/axios"
 const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 export default function ImportReposPage() {
@@ -15,8 +14,8 @@ export default function ImportReposPage() {
   /* ---------- FETCH GITHUB REPOS ---------- */
   const getRepos = async () => {
     try {
-      const res = await axios.get(
-        `${serverEndpoint}/api/repos`,
+      const res = await api.get(
+        `/api/repos`,
         { withCredentials: true }
       );
 
@@ -52,10 +51,9 @@ export default function ImportReposPage() {
   /* ---------- IMPORT ---------- */
   const handleImport = async () => {
     try {
-      await axios.post(
-        `${serverEndpoint}/api/repositories/import`,
+      await api.post(
+        `/api/repositories/import`,
         { repoIds: selected },
-        { withCredentials: true }
       );
 
       navigate("/dashboard");

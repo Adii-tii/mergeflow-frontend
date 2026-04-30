@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import Tag from "../ui/Tag";
 import {
   ChevronDown,
@@ -17,7 +16,7 @@ import {
 import { useRepo } from "../../context/RepoContext";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
+import {api} from "../../utils/axios"
 const serverEndpoint = import.meta.env.VITE_SERVER_ENDPOINT;
 
 /* =========================
@@ -47,13 +46,13 @@ export default function PRDetails() {
     }
 
     setLoading(true);
-    const base = `${serverEndpoint}/api/repos/${owner}/${repoName}/pulls/${prNumber}`;
+    const base = `/api/repos/${owner}/${repoName}/pulls/${prNumber}`;
 
     Promise.allSettled([
-      axios.get(base, { withCredentials: true }),
-      axios.get(`${base}/files`, { withCredentials: true }),
-      axios.get(`${base}/commits`, { withCredentials: true }),
-      axios.get(`${base}/comments`, { withCredentials: true }),
+      api.get(base, { withCredentials: true }),
+      api.get(`${base}/files`, { withCredentials: true }),
+      api.get(`${base}/commits`, { withCredentials: true }),
+      api.get(`${base}/comments`, { withCredentials: true }),
     ])
       .then(([prRes, filesRes, commitsRes, commentsRes]) => {
         if (prRes.status === "rejected") {
@@ -277,8 +276,8 @@ function PRWorkspace({ pr, owner, repoName, files, commits, comments }) {
     try {
       setAnalyzing(true);
       setAnalysisError(null);
-      const res = await axios.post(
-        `${serverEndpoint}/api/repos/${owner}/${repoName}/pulls/${pr.number}/analyze`,
+      const res = await api.post(
+        `/api/repos/${owner}/${repoName}/pulls/${pr.number}/analyze`,
         {},
         { withCredentials: true }
       );
