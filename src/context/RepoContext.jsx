@@ -8,7 +8,7 @@ export function RepoProvider({ children }) {
   const [repos, setRepos] = useState([]);
   const [user, setUser] = useState(null);
 
-  // App.jsx registers a loadData() fn here so any component can trigger a refresh
+  // App.jsx registers a loadData() fn here so any component can trigger a refresh this is repo context
   const [refreshRepos, setRefreshRepos] = useState(() => () => { });
 
   const contextValue = useMemo(() => ({
