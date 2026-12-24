@@ -13,7 +13,7 @@ function Header() {
     const { activeRepository, activePr } = useRepo();
     const location = useLocation();
 
-    /* ── Breadcrumbs ── */
+    /* ── Breadcrumbs this wont be merged ── */
     const crumbs = [];
     if (activeRepository) crumbs.push({ label: activeRepository.name, url: "/dashboard" });
 
